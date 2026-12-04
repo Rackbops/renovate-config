@@ -23,9 +23,17 @@ contract, not a one-repo tweak.
 
 ## Policy
 
-- `dependencyDashboardApproval: true` -- nothing becomes a PR until a human ticks the
-  checkbox on the repo's Dependency Dashboard issue.
-- `automerge: false` -- Renovate never merges anything itself.
+- `dependencyDashboardApproval: true` -- an ordinary update becomes a PR only when a human
+  ticks its checkbox on the repo's Dependency Dashboard issue. **Vulnerability fixes are the
+  exception:** Renovate's `vulnerabilityAlerts` defaults set `dependencyDashboardApproval: false`
+  and `prCreation: "immediate"`, so a fix for a known vulnerability opens as a `[security]` PR on
+  its own (e.g. `Rackbops/kenzen#156`, `Rackbops/Tooling#1432`).
+- `automerge: false` -- Renovate never merges anything itself, security PRs included.
+- `osvVulnerabilityAlerts: true` -- Renovate also checks dependencies against
+  [OSV](https://osv.dev/), not only against GitHub's Dependabot alerts, which can lag a new
+  advisory by days. Two limits, per Renovate's docs: OSV alerts cover **direct** dependencies
+  only (a vulnerable transitive, such as a lockfile-only `cross-spawn`, still needs a lockfile
+  refresh by hand), and the option is marked experimental.
 - GitHub Actions bumps group into one PR; Docker (Dockerfile + compose) bumps group into
   another.
 - The `docker-compose` manager also reads committed compose templates: any
@@ -50,10 +58,12 @@ contract, not a one-repo tweak.
 
 ## Status
 
-Piloted on `rackbops-discord-bot` only
-([Tooling#423](https://github.com/Rackbops/Tooling/issues/423)). Org-wide rollout is
-[Tooling#428](https://github.com/Rackbops/Tooling/issues/428), gated on this pilot's
-2-week noise measurement. Design:
+Piloted on `rackbops-discord-bot`
+([Tooling#423](https://github.com/Rackbops/Tooling/issues/423)), then rolled out by
+[Tooling#428](https://github.com/Rackbops/Tooling/issues/428) (closed 2026-09-07). Every
+non-fork repo in `Rackbops/*` and `roshne/*` that has a Renovate config extends this preset
+(checked 2026-12-03).
+Design:
 [`research/software-inventory-and-update-surfacing.md`](https://github.com/Rackbops/Tooling/blob/main/research/software-inventory-and-update-surfacing.md)
 in Tooling.
 
