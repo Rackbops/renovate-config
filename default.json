@@ -3,6 +3,7 @@
   "dependencyDashboard": true,
   "dependencyDashboardApproval": true,
   "automerge": false,
+  "osvVulnerabilityAlerts": true,
   "docker-compose": {
     "managerFilePatterns": ["/(^|/)(?:docker-)?compose[^/]*\\.ya?ml\\.example$/"]
   },
